@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — TradeVerse{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <div class="page-title animate-fade-in">
+        <h1><i data-lucide="shield" style="width:24px;height:24px;color:var(--primary);display:inline;"></i>
+            Intelligence Command</h1>
+        <p>AI-powered analytics across all users — Admin only</p>
+    </div>
+
+    <!-- PLATFORM OVERVIEW -->
+    <div class="stats-grid animate-fade-in">
+        <div class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <div class="stat-value" id="totalUsers">12,847</div>
+            <div class="stat-change up">&#9650; 342 this week</div>
+        </div>
+        <div class="stat-card profit">
+            <div class="stat-label">Active Today</div>
+            <div class="stat-value profit">3,421</div>
+            <div class="stat-change up">&#9650; 26.6% engagement</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Trades Today</div>
+            <div class="stat-value" style="color:var(--primary);">18,965</div>
+            <div class="stat-change up">&#9650; 8.2% vs avg</div>
+        </div>
+        <div class="stat-card profit">
+            <div class="stat-label">Platform P&amp;L</div>
+            <div class="stat-value profit">+&#8377;45.2L</div>
+            <div class="stat-change up">&#9650; Net positive</div>
+        </div>
+    </div>
+
+    <!-- BEHAVIORAL CLUSTERS -->
+    <div class="content-grid grid-2" style="margin-top:20px;margin-bottom:20px;">
+        <div class="glass-card animate-fade-in">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Behavioral Clusters</div>
+                    <div class="section-subtitle">AI groups users by trading behavior</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="clusterChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card animate-fade-in stagger-1">
+            <div class="section-header">
+                <div class="section-title">Cluster Details</div>
+            </div>
+            <div id="clusterList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+    </div>
+
+    <!-- PROFITABLE vs LOSING TRADERS -->
+    <div class="content-grid grid-2" style="margin-bottom:20px;">
+
+        <!-- PROFITABLE TRADERS -->
+        <div class="glass-card animate-fade-in" style="border-color:rgba(0,255,136,0.12);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                <i data-lucide="rocket" style="width:20px;height:20px;color:var(--profit);"></i>
+                <div>
+                    <div style="font-family:var(--font-heading);font-weight:600;color:var(--profit);">Profitable Trader
+                        Profile</div>
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Common traits of top 10% traders</div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Avg Session Length</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">45 mins</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Hold Duration</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">4.2 hours avg</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Strategy Adherence</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">92%</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Stop-Loss Usage</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">98%</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Preferred Time</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">9:30-11:00 AM</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(0,255,136,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Avg Discipline Score</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--profit);">91/100</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LOSING TRADERS -->
+        <div class="glass-card animate-fade-in stagger-1" style="border-color:rgba(255,140,66,0.12);">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                <i data-lucide="alert-triangle" style="width:20px;height:20px;color:var(--loss-mild);"></i>
+                <div>
+                    <div style="font-family:var(--font-heading);font-weight:600;color:var(--loss-mild);">Losing Trader
+                        Profile</div>
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Common mistakes of bottom 25%</div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Overtrading Rate</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-mild);">78% above
+                        avg</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">FOMO Chase Rate</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-mild);">62% of
+                        trades</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Stop-Loss Skip Rate</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-severe);">45%</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Revenge Trading</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-severe);">3.2x after
+                        losses</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Strategy Adherence</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-mild);">34%</span>
+                </div>
+                <div
+                    style="display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,140,66,0.04);border-radius:var(--radius-sm);">
+                    <span style="font-size:0.8125rem;color:var(--text-secondary);">Avg Discipline Score</span>
+                    <span style="font-family:var(--font-mono);font-weight:600;color:var(--loss-severe);">28/100</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI INSIGHTS FEED -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:20px;border-color:rgba(0,212,255,0.12);">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <i data-lucide="cpu" style="width:18px;height:18px;color:var(--primary);"></i>
+            <div>
+                <div style="font-family:var(--font-heading);font-weight:600;color:var(--primary);">AI Daily Insights
+                </div>
+                <div style="font-size:0.6875rem;color:var(--text-muted);">Patterns discovered by the intelligence engine
+                </div>
+            </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;" id="insightsFeed"></div>
+    </div>
+
+    <!-- STRATEGY EFFECTIVENESS RANKING -->
+    <div class="glass-card animate-fade-in">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Strategy Effectiveness (Platform-Wide)</div>
+                <div class="section-subtitle">Ranked by real P&amp;L across all users</div>
+            </div>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Strategy</th>
+                    <th>Users</th>
+                    <th>Avg Win Rate</th>
+                    <th>Avg Sharpe</th>
+                    <th>Platform P&amp;L</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="mono" style="color:var(--rank-gold);">1</td>
+                    <td><strong style="color:var(--text-primary);">MA Crossover</strong></td>
+                    <td class="mono">2,845</td>
+                    <td class="mono" style="color:var(--profit);">64%</td>
+                    <td class="mono" style="color:var(--primary);">1.85</td>
+                    <td class="mono" style="color:var(--profit);font-weight:600;">+&#8377;12.4L</td>
+                </tr>
+                <tr>
+                    <td class="mono" style="color:var(--rank-silver);">2</td>
+                    <td><strong style="color:var(--text-primary);">RSI Mean Reversion</strong></td>
+                    <td class="mono">1,923</td>
+                    <td class="mono" style="color:var(--profit);">61%</td>
+                    <td class="mono" style="color:var(--primary);">1.72</td>
+                    <td class="mono" style="color:var(--profit);font-weight:600;">+&#8377;8.7L</td>
+                </tr>
+                <tr>
+                    <td class="mono" style="color:var(--rank-bronze);">3</td>
+                    <td><strong style="color:var(--text-primary);">VWAP Momentum</strong></td>
+                    <td class="mono">1,456</td>
+                    <td class="mono" style="color:var(--profit);">59%</td>
+                    <td class="mono" style="color:var(--primary);">1.55</td>
+                    <td class="mono" style="color:var(--profit);font-weight:600;">+&#8377;5.2L</td>
+                </tr>
+                <tr>
+                    <td class="mono">4</td>
+                    <td><strong style="color:var(--text-primary);">Breakout Hunter</strong></td>
+                    <td class="mono">987</td>
+                    <td class="mono" style="color:var(--loss-mild);">48%</td>
+                    <td class="mono" style="color:var(--primary);">0.95</td>
+                    <td class="mono" style="color:var(--loss-mild);font-weight:600;">-&#8377;1.8L</td>
+                </tr>
+                <tr>
+                    <td class="mono">5</td>
+                    <td><strong style="color:var(--text-primary);">Random Entry</strong></td>
+                    <td class="mono">342</td>
+                    <td class="mono" style="color:var(--loss-severe);">42%</td>
+                    <td class="mono" style="color:var(--loss-severe);">-0.25</td>
+                    <td class="mono" style="color:var(--loss-severe);font-weight:600;">-&#8377;4.5L</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Cluster doughnut chart
+        const ctx = document.getElementById('clusterChart');
+        if (ctx) {
+            const clusters = MOCK.adminData.clusters;
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: clusters.map(c => c.name),
+                    datasets: [{
+                        data: clusters.map(c => c.pct),
+                        backgroundColor: clusters.map(c => c.color),
+                        borderColor: '#0A0E1A',
+                        borderWidth: 3,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '65%',
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1A1F35',
+                            titleColor: '#A0A8C0',
+                            bodyColor: '#F0F2F8',
+                            borderColor: 'rgba(0,212,255,0.2)',
+                            borderWidth: 1,
+                            padding: 12,
+                            cornerRadius: 8,
+                        }
+                    }
+                }
+            });
+        }
+
+        // Cluster list
+        const list = document.getElementById('clusterList');
+        if (list) {
+            list.innerHTML = MOCK.adminData.clusters.map(c => `
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                <div style="width:10px;height:10px;border-radius:50%;background:${c.color};flex-shrink:0;"></div>
+                <div style="flex:1;">
+                    <div style="font-size:0.8125rem;font-weight:600;color:var(--text-primary);">${c.name}</div>
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">${c.count.toLocaleString()} users (${c.pct}%)</div>
+                </div>
+                <div style="text-align:right;">
+                    <div style="font-family:var(--font-mono);font-size:0.75rem;font-weight:600;color:${c.avgSharpe >= 0 ? 'var(--profit)' : 'var(--loss-severe)'};">${c.avgSharpe.toFixed(2)}</div>
+                    <div style="font-size:0.6rem;color:var(--text-muted);">Sharpe</div>
+                </div>
+            </div>
+        `).join('');
+        }
+
+        // AI Insights feed
+        const feed = document.getElementById('insightsFeed');
+        if (feed) {
+            feed.innerHTML = MOCK.adminData.topInsights.map(text => `
+            <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 14px;background:rgba(0,212,255,0.04);border:1px solid rgba(0,212,255,0.08);border-radius:var(--radius-sm);">
+                <i data-lucide="zap" style="width:14px;height:14px;color:var(--primary);flex-shrink:0;"></i>
+                <span style="font-size:0.8125rem;color:var(--text-secondary);">${text}</span>
+            </div>
+        `).join('');
+        }
+
+        lucide.createIcons();
+    });
+</script>
+{% endblock %}

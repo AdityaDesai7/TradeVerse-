@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+{% block title %}Trade — TradeVerse{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <div class="page-title animate-fade-in">
+        <h1><i data-lucide="zap" style="width:24px;height:24px;color:var(--rank-gold);display:inline;"></i> The Arena
+        </h1>
+        <p>Execute trades with AI signals and discipline</p>
+    </div>
+
+    <!-- STOCK SEARCH -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:20px;">
+        <div style="display:flex;gap:12px;align-items:center;">
+            <div style="flex:1;position:relative;">
+                <input type="text" id="stockSearch" placeholder="Search stock name... (e.g., RELIANCE, TCS, INFY)"
+                    style="width:100%;padding-left:36px;font-size:1rem;">
+                <i data-lucide="search"
+                    style="position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted);"></i>
+            </div>
+            <button class="btn btn-primary" onclick="showSignal()">Get Signal</button>
+        </div>
+        <!-- Search Results -->
+        <div id="searchResults" style="display:none;margin-top:12px;"></div>
+    </div>
+
+    <!-- "YOUR RULES" REMINDER (Commitment Psychology) -->
+    <div class="glass-card animate-fade-in stagger-1"
+        style="margin-bottom:20px;border-color:rgba(124,92,255,0.15);background:linear-gradient(135deg,rgba(124,92,255,0.04),rgba(0,212,255,0.04));">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <i data-lucide="scroll-text" style="width:18px;height:18px;color:var(--accent);"></i>
+            <span style="font-family:var(--font-heading);font-weight:600;color:var(--accent);">Your Rules — Pre-Trade
+                Reminder</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:0.8125rem;">
+            <div style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);">
+                <i data-lucide="check" style="width:14px;height:14px;color:var(--profit);"></i> Only enter when RSI
+                confirms signal
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);">
+                <i data-lucide="check" style="width:14px;height:14px;color:var(--profit);"></i> Always set stop-loss
+                before entry
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);">
+                <i data-lucide="check" style="width:14px;height:14px;color:var(--profit);"></i> Maximum 2% risk per
+                trade
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);">
+                <i data-lucide="check" style="width:14px;height:14px;color:var(--profit);"></i> No revenge trading after
+                losses
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNAL DASHBOARD -->
+    <div id="signalDashboard" class="content-grid grid-2" style="margin-bottom:20px;">
+
+        <!-- SIGNAL CARD -->
+        <div class="glass-card animate-fade-in stagger-2" id="signalCard">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                <div>
+                    <div
+                        style="font-family:var(--font-heading);font-size:1.25rem;font-weight:700;color:var(--text-primary);">
+                        RELIANCE</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">NSE &middot; MA Crossover Strategy</div>
+                </div>
+                <div id="signalGaugeContainer"></div>
+            </div>
+
+            <!-- Price Level Diagram -->
+            <div style="position:relative;margin:20px 0;">
+                <!-- Target Zone -->
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="width:80px;font-size:0.6875rem;color:var(--profit);font-weight:600;text-align:right;">
+                        TARGET</div>
+                    <div
+                        style="flex:1;height:32px;background:var(--profit-dim);border:1px solid rgba(0,255,136,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;padding:0 12px;">
+                        <span
+                            style="font-family:var(--font-mono);font-weight:700;color:var(--profit);">&#8377;2,577.00</span>
+                        <span style="margin-left:auto;font-size:0.6875rem;color:var(--profit);">+4.0%</span>
+                    </div>
+                </div>
+
+                <!-- Entry Zone -->
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+                    <div style="width:80px;font-size:0.6875rem;color:var(--primary);font-weight:600;text-align:right;">
+                        ENTRY</div>
+                    <div
+                        style="flex:1;height:32px;background:var(--primary-dim);border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;padding:0 12px;">
+                        <span
+                            style="font-family:var(--font-mono);font-weight:700;color:var(--primary);">&#8377;2,478.00</span>
+                        <span style="margin-left:auto;font-size:0.6875rem;color:var(--text-muted);">CMP:
+                            &#8377;2,485.50</span>
+                    </div>
+                </div>
+
+                <!-- Stop Loss Zone -->
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div
+                        style="width:80px;font-size:0.6875rem;color:var(--loss-mild);font-weight:600;text-align:right;">
+                        STOP LOSS</div>
+                    <div
+                        style="flex:1;height:32px;background:var(--loss-mild-dim);border:1px solid rgba(255,140,66,0.2);border-radius:var(--radius-sm);display:flex;align-items:center;padding:0 12px;">
+                        <span
+                            style="font-family:var(--font-mono);font-weight:700;color:var(--loss-mild);">&#8377;2,428.00</span>
+                        <span style="margin-left:auto;font-size:0.6875rem;color:var(--loss-mild);">-2.0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;">
+                <div
+                    style="text-align:center;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6rem;color:var(--text-muted);text-transform:uppercase;">Quantity</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;color:var(--text-primary);">40</div>
+                </div>
+                <div
+                    style="text-align:center;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6rem;color:var(--text-muted);text-transform:uppercase;">R:R</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;color:var(--profit);">1:2</div>
+                </div>
+                <div
+                    style="text-align:center;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6rem;color:var(--text-muted);text-transform:uppercase;">Max Loss</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;color:var(--loss-mild);">&#8377;2,000</div>
+                </div>
+                <div
+                    style="text-align:center;padding:10px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6rem;color:var(--text-muted);text-transform:uppercase;">Max Gain</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;color:var(--profit);">&#8377;3,960</div>
+                </div>
+            </div>
+
+            <!-- Pre-Trade Checklist -->
+            <div style="background:var(--bg-tertiary);border-radius:var(--radius-md);padding:14px;margin-bottom:16px;">
+                <div
+                    style="font-size:0.6875rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">
+                    PRE-TRADE CHECKLIST</div>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:0.8125rem;">
+                    <label style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);cursor:pointer;">
+                        <input type="checkbox" checked style="accent-color:var(--profit);"> Stop-loss set at
+                        &#8377;2,428
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);cursor:pointer;">
+                        <input type="checkbox" checked style="accent-color:var(--profit);"> Position sized correctly (40
+                        shares)
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);cursor:pointer;">
+                        <input type="checkbox" checked style="accent-color:var(--profit);"> Signal confirmed by strategy
+                        rules
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;color:var(--text-secondary);cursor:pointer;">
+                        <input type="checkbox" style="accent-color:var(--profit);"> I am trading with discipline, not
+                        emotion
+                    </label>
+                </div>
+            </div>
+
+            <button class="btn btn-profit btn-lg" style="width:100%;" onclick="launchConfetti()">
+                <i data-lucide="zap" style="width:16px;height:16px;display:inline;"></i> Execute Trade
+            </button>
+        </div>
+
+        <!-- ACTIVE POSITIONS -->
+        <div class="glass-card animate-fade-in stagger-3">
+            <div class="section-header">
+                <div class="section-title">Active Positions</div>
+                <span style="font-size:0.6875rem;color:var(--text-muted);">3 open</span>
+            </div>
+
+            <!-- Position Cards -->
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div
+                    style="background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;border-left:3px solid var(--profit);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                        <div style="font-weight:600;color:var(--text-primary);">RELIANCE</div>
+                        <span class="pnl-badge positive">+&#8377;2,272</span>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Entry: &#8377;2,485.50
+                        &middot; Target: &#8377;2,577 &middot; 40 qty</div>
+                    <div style="height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
+                        <div
+                            style="height:100%;width:58%;background:var(--profit);border-radius:2px;transition:width 1s;">
+                        </div>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.6875rem;color:var(--text-muted);">
+                        <span>58% to target</span>
+                        <span>Held: 4h 23m</span>
+                    </div>
+                </div>
+
+                <div
+                    style="background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;border-left:3px solid var(--loss-mild);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                        <div style="font-weight:600;color:var(--text-primary);">TCS</div>
+                        <span class="pnl-badge negative">-&#8377;450</span>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Entry: &#8377;3,890
+                        &middot; Target: &#8377;4,030 &middot; 25 qty</div>
+                    <div style="height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
+                        <div style="height:100%;width:12%;background:var(--loss-mild);border-radius:2px;"></div>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.6875rem;color:var(--text-muted);">
+                        <span>12% to target</span>
+                        <span>Held: 1h 45m</span>
+                    </div>
+                </div>
+
+                <div
+                    style="background:var(--bg-tertiary);border-radius:var(--radius-md);padding:16px;border-left:3px solid var(--profit);">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                        <div style="font-weight:600;color:var(--text-primary);">INFY</div>
+                        <span class="pnl-badge positive">+&#8377;1,380</span>
+                    </div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Entry: &#8377;1,565
+                        &middot; Target: &#8377;1,628 &middot; 60 qty</div>
+                    <div style="height:4px;background:rgba(255,255,255,0.06);border-radius:2px;overflow:hidden;">
+                        <div style="height:100%;width:73%;background:var(--profit);border-radius:2px;"></div>
+                    </div>
+                    <div
+                        style="display:flex;justify-content:space-between;margin-top:4px;font-size:0.6875rem;color:var(--text-muted);">
+                        <span>73% to target</span>
+                        <span>Held: 6h 12m</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trade Journal Snippet -->
+            <div
+                style="margin-top:16px;background:var(--glass-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;">
+                <div <div
+                    style="font-size:0.6875rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;">
+                    <i data-lucide="clipboard" style="width:12px;height:12px;display:inline;"></i> TRADE JOURNAL
+                    (Auto-logged)</div>
+                <div style="font-size:0.8125rem;color:var(--text-secondary);line-height:1.6;">
+                    <div style="margin-bottom:4px;"><strong style="color:var(--text-primary);">10:32 AM</strong> —
+                        Entered RELIANCE at &#8377;2,485.50. RSI was at 28 on 15min chart. &#10003; Strategy confirmed.
+                    </div>
+                    <div><strong style="color:var(--text-primary);">10:34 AM</strong> — Stop-loss placed at
+                        &#8377;2,428.00. Risk = &#8377;2,300.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PATIENCE MODE (shown when no signals) -->
+    <div class="glass-card" style="display:none;" id="patienceMode">
+        <div class="patience-screen">
+            <div class="patience-radar"></div>
+            <div class="patience-text">Great traders wait.</div>
+            <div class="patience-sub">Scanning for signals matching your strategy... Your discipline score increases
+                when you wait.</div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const gaugeContainer = document.getElementById('signalGaugeContainer');
+        if (gaugeContainer) gaugeContainer.innerHTML = createSignalGauge(82);
+        lucide.createIcons();
+    });
+
+    function showSignal() {
+        // Toggle between signal and patience mode for demo
+        const signal = document.getElementById('signalCard');
+        if (signal) signal.style.animation = 'fadeIn 0.5s var(--ease-out)';
+    }
+</script>
+{% endblock %}

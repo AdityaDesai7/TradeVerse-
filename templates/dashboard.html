@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — TradeVerse{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <!-- AI MORNING BRIEFING -->
+    <div class="ai-briefing animate-fade-in">
+        <div class="ai-briefing-icon"><i data-lucide="sparkles"
+                style="width:22px;height:22px;color:var(--primary);"></i></div>
+        <div class="ai-briefing-text">
+            <strong>Good morning, Aditya!</strong> Market is <span class="highlight">up 0.82%</span>.
+            Your <strong>MA Crossover</strong> strategy has <span class="highlight">2 signals</span> today on RELIANCE
+            and INFY.
+            Yesterday: <span class="highlight">+&#8377;4,200 profit</span>. Your discipline score is at
+            <strong>87</strong> — top 15% of all traders.
+        </div>
+    </div>
+
+    <!-- AI INSIGHTS CARD -->
+    <div class="glass-card animate-fade-in"
+        style="margin-bottom:24px;border-color:rgba(0,212,255,0.12);background:linear-gradient(135deg,rgba(0,212,255,0.04),rgba(124,92,255,0.04));">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <i data-lucide="cpu" style="width:18px;height:18px;color:var(--profit);"></i>
+            <span style="font-family:var(--font-heading);font-weight:600;font-size:0.875rem;color:var(--primary);">AI
+                Behavioral Insight</span>
+        </div>
+        <div id="aiInsightText" style="font-size:0.8125rem;color:var(--text-secondary);line-height:1.6;"></div>
+    </div>
+
+    <!-- HERO STATS ROW -->
+    <div class="stats-grid" id="statsGrid"></div>
+
+    <!-- LIVE ACTIVITY TICKER -->
+    <div class="live-ticker" id="liveTicker"></div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions">
+        <a href="/strategy-builder" class="quick-action-card animate-fade-in stagger-1">
+            <div class="icon"><i data-lucide="brain" style="width:28px;height:28px;color:#FF69B4;"></i></div>
+            <div class="title">Build Strategy</div>
+            <div class="desc">Tell AI your trading idea</div>
+        </a>
+        <a href="/trade" class="quick-action-card animate-fade-in stagger-2">
+            <div class="icon"><i data-lucide="candlestick-chart"
+                    style="width:28px;height:28px;color:var(--primary);"></i></div>
+            <div class="title">Trade Now</div>
+            <div class="desc">Execute signals with confidence</div>
+        </a>
+        <a href="/wizards" class="quick-action-card animate-fade-in stagger-3">
+            <div class="icon"><i data-lucide="trophy" style="width:28px;height:28px;color:var(--rank-gold);"></i></div>
+            <div class="title">Trading Wizards</div>
+            <div class="desc">Learn from the legends</div>
+        </a>
+    </div>
+
+    <!-- MAIN GRID: CHART + MARKET -->
+    <div class="content-grid grid-2" style="margin-bottom:24px;">
+
+        <!-- EQUITY CURVE -->
+        <div class="glass-card animate-fade-in">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Equity Curve</div>
+                    <div class="section-subtitle">Your portfolio growth over time</div>
+                </div>
+                <div style="display:flex;gap:6px;">
+                    <button class="btn btn-sm btn-ghost" style="font-size:0.7rem;">1M</button>
+                    <button class="btn btn-sm btn-ghost"
+                        style="font-size:0.7rem;border-color:var(--primary);color:var(--primary);">6M</button>
+                    <button class="btn btn-sm btn-ghost" style="font-size:0.7rem;">1Y</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="equityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- MARKET PULSE -->
+        <div class="glass-card animate-fade-in stagger-1">
+            <div class="section-header">
+                <div>
+                    <div class="section-title">Market Pulse</div>
+                    <div class="section-subtitle">Major indices &amp; your watchlist</div>
+                </div>
+                <div class="market-status" style="padding:4px 10px;font-size:0.6875rem;">
+                    <div class="dot" style="width:5px;height:5px;"></div>
+                    Live
+                </div>
+            </div>
+            <div id="marketGrid" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- RECENT TRADES TABLE -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:24px;">
+        <div class="section-header">
+            <div>
+                <div class="section-title">Recent Trades</div>
+                <div class="section-subtitle">Your last 8 trades with strategy adherence</div>
+            </div>
+            <button class="btn btn-sm btn-ghost">View All</button>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Stock</th>
+                    <th>Side</th>
+                    <th>Entry</th>
+                    <th>Exit</th>
+                    <th>Qty</th>
+                    <th>P&amp;L</th>
+                    <th>Strategy</th>
+                    <th>Rules</th>
+                </tr>
+            </thead>
+            <tbody id="tradesTable"></tbody>
+        </table>
+    </div>
+
+    <!-- BOTTOM ROW: STRATEGIES + DISCIPLINE -->
+    <div class="content-grid grid-2">
+
+        <!-- ACTIVE STRATEGIES -->
+        <div class="glass-card animate-fade-in">
+            <div class="section-header">
+                <div class="section-title">Active Strategies</div>
+                <a href="/strategy-builder" class="btn btn-sm btn-primary">+ New</a>
+            </div>
+            <div id="strategiesList"></div>
+        </div>
+
+        <!-- DISCIPLINE & ACHIEVEMENTS -->
+        <div class="glass-card animate-fade-in stagger-1">
+            <div class="section-header">
+                <div class="section-title">Discipline &amp; Achievements</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:24px;margin-bottom:20px;">
+                <div id="disciplineRing"></div>
+                <div>
+                    <div style="font-size:0.875rem;font-weight:600;color:var(--text-primary);">Discipline Score</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">You followed your rules 87%
+                        this month</div>
+                    <div style="font-size:0.75rem;color:var(--profit);margin-top:4px;">&#9650; 13% improvement from last
+                        month</div>
+                </div>
+            </div>
+            <div
+                style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">
+                Recent Achievements</div>
+            <div id="achievementsRow" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

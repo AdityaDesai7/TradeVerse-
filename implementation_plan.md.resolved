@@ -1,0 +1,260 @@
+# TradeVerse — Psychology-Driven AI Trading Platform
+
+> *"The goal isn't to build another trading app. It's to build the last trading app a trader will ever need."*
+
+## The Psychology Framework
+
+Every feature in TradeVerse is designed around **6 core psychological principles** that keep traders engaged, disciplined, and loyal:
+
+```mermaid
+mindmap
+  root((TradeVerse Psychology))
+    Loss Aversion Defense
+      Soft loss framing (amber not red)
+      Recovery projections on drawdowns
+      "Unrealized" language for open losses
+    FOMO Engine
+      Live activity feed pulses
+      "X traders just entered this stock"
+      Trending strategies with momentum bars
+    Dopamine Loop
+      Micro-celebrations on every win
+      Streak counters with escalating rewards
+      Variable reward notifications
+    Social Proof & Identity
+      Rank badges as identity anchors
+      "Top 3% of traders" framing
+      Copy-strategy one-click
+    Commitment & Consistency
+      Strategy journal prompts
+      "Your rules" displayed before every trade
+      Discipline score tracking
+    Endowment Effect
+      "Your strategy" ownership language
+      Customizable dashboard they build themselves
+      Portfolio as personal achievement gallery
+```
+
+---
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Ethical Boundary**: We use psychology to make traders **better and more disciplined**, not to manipulate them into reckless trading. Every gamification element rewards **discipline** (following strategy, respecting stop-losses) over raw volume. This is what separates TradeVerse from predatory platforms.
+
+> [!WARNING]
+> **Phase 1 is UI-only** — all data is simulated. AI chatbot uses scripted flows (real AI in Phase 2). No real money or trading API integration yet.
+
+---
+
+## Design System — Emotional Color Language
+
+| Element | Color | Psychological Intent |
+|---|---|---|
+| **Profit / Success** | `#00FF88` (electric green) | Dopamine trigger, growth association |
+| **Loss / Warning** | `#FF8C42` (warm amber, NOT red) | Reduces panic; red triggers fight-or-flight, amber signals "caution but recoverable" |
+| **Severe Loss** | `#FF3366` (soft coral) | Only for critical alerts; softer than pure red |
+| **Primary Accent** | `#00D4FF` (electric cyan) | Trust, clarity, intelligence |
+| **Action / CTA** | `#7C5CFF` (purple) | Premium, exclusivity, authority |
+| **Background** | `#0A0E1A → #131625` (deep navy gradient) | Safety, depth, focus — reduces eye strain in long sessions |
+| **Glass Cards** | `rgba(255,255,255,0.04)` + blur | Depth hierarchy, premium feel |
+
+**Typography Psychology:**
+- **Space Grotesk** (headings): Geometric, modern — conveys precision and intelligence
+- **Inter** (body): Neutral, highly readable — reduces cognitive load
+- **JetBrains Mono** (numbers): Monospace for data — conveys accuracy and trustworthiness
+
+---
+
+## Proposed Changes
+
+### Project Setup
+
+#### [NEW] Next.js 14 project scaffolding
+Initialize with App Router. Dependencies: `next`, `react`, `react-dom`, `framer-motion` (fluid animations), `recharts` (data visualization), `react-icons`.
+
+---
+
+### Page 1 — Dashboard (`/`) — *"The Command Center"*
+
+#### [NEW] [page.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/app/page.js)
+
+**Psychology Applied:**
+
+| Bias Targeted | Feature | How It Works |
+|---|---|---|
+| **Endowment Effect** | Personal greeting + "Your Portfolio" | Ownership language makes leaving feel like abandoning something they built |
+| **Loss Aversion** | Amber P&L for small losses, recovery projection | "Down ₹2,400 today — historically recovers in 2.3 days" reduces panic |
+| **Social Proof** | Live activity ticker | "847 traders online now" — you're part of something |
+| **FOMO Engine** | Trending stocks bar | Pulse animation on hot stocks. "RELIANCE ↑4.2% — 234 traders watching" |
+| **Dopamine Streak** | Daily login streak counter | "🔥 12-day streak — Top 5% consistency" |
+| **Authority Framing** | Discipline Score | "Your Discipline Score: 87/100" — rewards following your own rules |
+
+**Sections:**
+1. **Hero Stats**: Total P&L (green glow if positive, amber if negative with recovery text), Win Rate with visual ring, Sharpe Ratio, Discipline Score
+2. **Live Activity Ticker**: Animated marquee — "Rahul just booked ₹12,400 profit on NIFTY", "New strategy trending: RSI Divergence"
+3. **Market Pulse**: Major indices with animated sparklines, pulsing dot for live status
+4. **Quick Actions**: "Build Strategy" (glowing CTA), "Trade Now", "Explore Wizards"
+5. **Equity Curve**: Portfolio performance chart with gradient fill, hover tooltips
+6. **Your Active Strategies**: Cards with live P&L per strategy, confidence meters
+
+---
+
+### Page 2 — AI Strategy Builder (`/strategy-builder`) — *"The Brain"*
+
+#### [NEW] [page.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/app/strategy-builder/page.js)
+
+**Psychology Applied:**
+
+| Bias Targeted | Feature | How It Works |
+|---|---|---|
+| **Commitment & Consistency** | Step-by-step guided flow | Once they start, the progress bar creates completion pressure |
+| **Endowment Effect** | "Your Strategy" naming | They name it, they own it, they won't abandon it |
+| **Authority** | AI speaks with confidence | "Based on historical analysis, this configuration has a 67% win rate" |
+| **Anchoring** | Pre-filled smart defaults | AI suggests optimal stop-loss/target, anchoring expectations |
+| **Sunk Cost** | Progress bar + "Step 3 of 5" | Each step invested makes abandonment harder |
+
+**Three-Panel Layout:**
+
+1. **Chat Panel** (left, 40%): iMessage-style bubbles. AI personality: confident but warm ("Let's build something powerful together"). Typing indicator animation. Scripted flow:
+   - AI: "Welcome back! 🧠 Tell me your trading idea in plain English."
+   - User: "I want to buy when RSI goes below 30 and sell when it crosses 70"
+   - AI: "Excellent! An RSI mean-reversion strategy. Smart choice — this works well in range-bound markets. Let me set this up..."
+   - AI then asks: Timeframe → Stock universe → Stop-loss → Target → Position size → Capital
+   - Each answer fills the Parameter Panel in real-time (satisfying visual feedback)
+
+2. **Parameter Panel** (center, 30%): Live-updating form with sliders. Each parameter appears with a smooth slide-in animation as the chat progresses. Includes:
+   - Risk Calculator: "With these settings, max loss per trade = ₹2,500 (0.5% of capital)"
+   - Confidence Meter: Animated gauge filling up as more parameters are set
+
+3. **Strategy Preview** (right, 30%): Mathematical summary card with:
+   - Entry/Exit rules in clean notation
+   - Expected Risk:Reward visual bar
+   - Historical backtest preview (mock)
+   - "Activate Strategy" button with confirmation modal + confetti on activation
+
+---
+
+### Page 3 — Trade Execution (`/trade`) — *"The Arena"*
+
+#### [NEW] [page.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/app/trade/page.js)
+
+**Psychology Applied:**
+
+| Bias Targeted | Feature | How It Works |
+|---|---|---|
+| **Commitment & Consistency** | "Your Rules" reminder | Before every trade, shows the user's own strategy rules. "You said: only enter below RSI 30." |
+| **Loss Aversion** | Visual stop-loss line | Green zone (profit area) feels large, amber zone (loss) feels contained |
+| **Anchoring** | AI confidence score | "Signal Strength: 82%" anchors the trader to feel confident |
+| **Social Proof** | "143 traders holding this position" | Reduces second-guessing |
+| **FOMO Control** | "No signal" state | When strategy says don't trade, shows: "Patience pays. Your strategy is scanning..." with calming animation |
+
+**Sections:**
+1. **Stock Search**: Autocomplete with recent + trending. Shows mini-stats on hover
+2. **Signal Dashboard**: For selected stock:
+   - Price level diagram with Entry (cyan line), Target (green zone), Stop-Loss (amber line)
+   - Quantity, Risk Amount, Reward Amount, R:R Ratio
+   - Signal Strength gauge (animated fill)
+   - "Your Strategy Says" box — reminds them of THEIR rules
+3. **Execute Panel**: Confirmation with pre-trade checklist ("✅ Stop-loss set ✅ Position sized ✅ Follows strategy")
+4. **Active Positions**: Cards with live P&L, progress bar toward target, time-in-trade counter
+5. **Trade Journal**: Auto-logged trades with notes section (commitment device)
+
+---
+
+### Page 4 — Trading Wizards (`/wizards`) — *"The Arena of Legends"*
+
+#### [NEW] [page.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/app/wizards/page.js)
+
+**Psychology Applied:**
+
+| Bias Targeted | Feature | How It Works |
+|---|---|---|
+| **Social Identity** | Rank tiers with exclusive badges | Diamond 💎, Platinum, Gold, Silver, Bronze — traders identify WITH their rank |
+| **Social Proof** | P&L cards with verification badge | Verified profits build trust and inspire |
+| **FOMO** | "Strategy of the Day" spotlight | Featured strategy with adoption counter: "312 traders using this" |
+| **Reciprocity** | Free strategy sharing | Sharing unlocks engagement → others follow you back |
+| **Variable Reward** | Feed algorithm | Mix of wins, analysis, hot takes — unpredictable content keeps scrolling |
+| **Competition** | Live leaderboard updates | "You moved from #47 to #44 this week" notification |
+
+**Sections:**
+1. **Leaderboard Sidebar**: 
+   - Rank by Sharpe Ratio (default), Win Rate, Total P&L (toggle)
+   - Animated rank badges (💎 Diamond glows)
+   - "Your Rank: #47" with "← 3 spots from Gold tier" progress bar
+   - Rank change indicators with tooltips
+   
+2. **Social Feed**: 
+   - Post types: Strategy share, P&L report (with chart), Market analysis, Hot take
+   - P&L cards: gradient background (green→cyan for profit, amber→coral for loss), verified badge
+   - Engagement: Like (🔥 Fire, not heart — trading culture), Comment, Share, Copy Strategy (one-click)
+   - Trending tags: `#SwingTrade` `#OptionsPlay` `#NiftyAnalysis`
+   
+3. **Strategy of the Day**: Spotlight card with adoption stats, backtest results, creator profile
+4. **Create Post**: Rich editor with P&L screenshot upload, strategy tagging, chart embedding
+
+---
+
+### Page 5 — Profile (`/profile`) — *"Your Trading Identity"*
+
+#### [NEW] [page.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/app/profile/page.js)
+
+**Psychology Applied:**
+
+| Bias Targeted | Feature | How It Works |
+|---|---|---|
+| **Endowment** | Achievement gallery | "You've earned 7 badges" — leaving means losing these |
+| **Identity** | Trading style label | "You are: A Momentum Hunter" — becomes part of self-identity |
+| **Progress** | Equity curve as life journey | Zoomed-out view makes drawdowns look tiny, overall growth looks impressive |
+| **Social Validation** | Follower count + engagement stats | "Your strategies helped 234 traders this month" |
+| **Commitment** | Strategy library | Library of strategies they built — sunk cost keeps them on platform |
+
+**Sections:**
+1. **Profile Header**: Avatar, name, rank badge, trading style label, bio, followers/following, member-since date
+2. **Performance Dashboard**: Large equity curve, key metrics (P&L, Win Rate, Sharpe, Max DD, Best Trade, Discipline Score)
+3. **Achievements**: Badge grid with unlock animations:
+   - 🎯 First Trade, 🔥 10-Day Streak, 📊 First Strategy Built, 💎 Top 100 Rank, 🧊 0 Emotion Trades (followed strategy perfectly), 🏆 Week in Profit
+4. **Strategy Library**: Saved strategies with individual performance stats and adoption count
+5. **Recent Activity**: Timeline of posts, trades, strategy updates
+
+---
+
+### Shared Components & Psychological Micro-Interactions
+
+#### [NEW] Components with built-in psychology
+
+| Component | Psychology | Implementation |
+|---|---|---|
+| **ProfitLossDisplay** | Loss aversion | Green glow + "▲" for profit, amber + "recovery likely" for loss. Never pure red for small losses. |
+| **StreakCounter** | Variable reward + commitment | Fire emoji chain, escalating glow intensity. "Day 7 = LEGENDARY STREAK!" |
+| **DisciplineScore** | Identity + consistency | Ring progress bar. "You followed your rules on 87% of trades" |
+| **LiveActivityTicker** | Social proof + FOMO | Scrolling banner of real-time platform activity |
+| **ConfidenceMeter** | Anchoring | Animated gauge from 0-100 that fills with satisfying easing |
+| **RankBadge** | Social identity | Animated badge with tier-specific glow (Diamond sparkles, Gold gleams) |
+| **ConfettiCelebration** | Dopamine reward | Triggers on: strategy activation, profit trade, rank up, badge earned |
+| **PatienceScreen** | FOMO defense | When no signal: calming animation + "Great traders wait. Your strategy is scanning..." |
+
+---
+
+### Mock Data Layer
+
+#### [NEW] [mockData.js](file:///c:/Users/Aditya%20desai/Desktop/trading%20platform/src/data/mockData.js)
+
+10 trader profiles with Indian names, realistic stats, Sharpe ratios, rank tiers. 20+ social feed posts mixing P&L screenshots, strategy shares, and market analysis. Scripted AI chat flows. Trade history with psychology-optimized framing.
+
+---
+
+## Verification Plan
+
+### Automated Tests
+- `npm run build` — no compilation errors
+- `npm run dev` — all 5 pages load without console errors
+
+### Browser Verification
+1. **Dashboard** — stat cards render with correct color psychology, live ticker animates, streak counter displays
+2. **Strategy Builder** — chat flow completes, parameters fill in real-time, confetti fires on activation
+3. **Trade** — signal dashboard populates, "Your Rules" reminder displays, patience screen shows when no signal
+4. **Wizards** — leaderboard ranks display with badges, feed scrolls with engagement buttons, P&L cards show correct gradient
+5. **Profile** — achievements display, equity curve renders, trading style label shows
+6. **Navigation** — sidebar routing works across all pages with active state indicators
+7. **Micro-interactions** — hover effects, glass effects, animations all render smoothly

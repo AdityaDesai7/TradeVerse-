@@ -1,0 +1,250 @@
+{% extends "base.html" %}
+{% block title %}Profile — TradeVerse{% endblock %}
+
+{% block content %}
+<div class="page-container">
+
+    <!-- PROFILE HEADER -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:20px;position:relative;overflow:hidden;">
+        <div
+            style="position:absolute;top:0;left:0;right:0;height:100px;background:linear-gradient(135deg,rgba(0,212,255,0.1),rgba(124,92,255,0.1));">
+        </div>
+        <div style="position:relative;display:flex;align-items:flex-end;gap:20px;padding-top:50px;">
+            <div
+                style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:700;color:white;border:3px solid var(--bg-primary);flex-shrink:0;">
+                AD</div>
+            <div style="flex:1;">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+                    <h1 style="font-size:1.5rem;margin:0;">Aditya Desai</h1>
+                    <span class="rank-badge rank-gold"><i data-lucide="star" style="width:12px;height:12px;"></i>
+                        Gold</span>
+                </div>
+                <div style="font-size:0.875rem;color:var(--primary);font-weight:500;margin-bottom:4px;">Momentum Hunter
+                </div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Member since Nov 2024 &middot; 234 followers
+                    &middot; 89 following</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button class="btn btn-ghost btn-sm">Edit Profile</button>
+                <button class="btn btn-primary btn-sm">Share P&amp;L Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI BEHAVIORAL INSIGHTS -->
+    <div class="glass-card animate-fade-in stagger-1"
+        style="margin-bottom:20px;border-color:rgba(0,255,136,0.12);background:linear-gradient(135deg,rgba(0,255,136,0.04),rgba(0,212,255,0.04));">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+            <i data-lucide="cpu" style="width:18px;height:18px;color:var(--profit);"></i>
+            <div style="font-family:var(--font-heading);font-weight:600;color:var(--profit);">AI Behavioral Insights
+            </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="background:rgba(0,0,0,0.2);border-radius:var(--radius-sm);padding:12px;">
+                <div style="font-size:0.6875rem;color:var(--text-muted);margin-bottom:4px;">Best Trading Hours</div>
+                <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;">9:30 AM - 11:00 AM</div>
+                <div style="font-size:0.6875rem;color:var(--profit);margin-top:2px;">You perform 40% better in mornings
+                </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:var(--radius-sm);padding:12px;">
+                <div style="font-size:0.6875rem;color:var(--text-muted);margin-bottom:4px;">Strategy Adherence</div>
+                <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;">87% this month</div>
+                <div style="font-size:0.6875rem;color:var(--profit);margin-top:2px;">Up from 74% last month (+13%)</div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:var(--radius-sm);padding:12px;">
+                <div style="font-size:0.6875rem;color:var(--text-muted);margin-bottom:4px;">Overtrading Risk</div>
+                <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;">Low</div>
+                <div style="font-size:0.6875rem;color:var(--loss-mild);margin-top:2px;">Tends to happen on Tuesdays
+                </div>
+            </div>
+            <div style="background:rgba(0,0,0,0.2);border-radius:var(--radius-sm);padding:12px;">
+                <div style="font-size:0.6875rem;color:var(--text-muted);margin-bottom:4px;">Ranking Trend</div>
+                <div style="font-size:0.875rem;color:var(--text-primary);font-weight:600;">Top 15%</div>
+                <div style="font-size:0.6875rem;color:var(--profit);margin-top:2px;">Climbing steadily since December
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERFORMANCE DASHBOARD -->
+    <div class="stats-grid animate-fade-in stagger-2" style="margin-bottom:20px;">
+        <div class="stat-card profit">
+            <div class="stat-label">Total P&amp;L</div>
+            <div class="stat-value profit">+&#8377;2,84,500</div>
+            <div class="stat-change up">&#9650; 12.4% this month</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Win Rate</div>
+            <div class="stat-value">68.5%</div>
+            <div class="stat-change up">&#9650; 3.2%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Sharpe Ratio</div>
+            <div class="stat-value" style="color:var(--primary);">1.82</div>
+            <div class="stat-change up">&#9650; Excellent</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Max Drawdown</div>
+            <div class="stat-value loss">-8.3%</div>
+            <div class="stat-change down">Dec 2024</div>
+        </div>
+    </div>
+
+    <!-- EQUITY CURVE + DISCIPLINE -->
+    <div class="content-grid grid-2" style="margin-bottom:20px;">
+        <div class="glass-card animate-fade-in">
+            <div class="section-header">
+                <div class="section-title">Equity Curve</div>
+                <div style="display:flex;gap:6px;">
+                    <button class="btn btn-sm btn-ghost" style="font-size:0.7rem;">3M</button>
+                    <button class="btn btn-sm btn-ghost"
+                        style="font-size:0.7rem;border-color:var(--primary);color:var(--primary);">YTD</button>
+                    <button class="btn btn-sm btn-ghost" style="font-size:0.7rem;">ALL</button>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="profileEquityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass-card animate-fade-in stagger-1">
+            <div class="section-title" style="margin-bottom:16px;">Discipline &amp; Stats</div>
+            <div style="display:flex;align-items:center;gap:20px;margin-bottom:20px;">
+                <div id="profileDiscipline"></div>
+                <div>
+                    <div style="font-size:1rem;font-weight:700;color:var(--text-primary);">87 / 100</div>
+                    <div style="font-size:0.75rem;color:var(--text-muted);">Discipline Score</div>
+                    <div style="font-size:0.6875rem;color:var(--profit);margin-top:2px;">Top 15% of all traders</div>
+                </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                <div style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Total Trades</div>
+                    <div
+                        style="font-family:var(--font-mono);font-weight:700;font-size:1.125rem;color:var(--text-primary);">
+                        342</div>
+                </div>
+                <div style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Best Trade</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;font-size:1.125rem;color:var(--profit);">
+                        +&#8377;42,800</div>
+                </div>
+                <div style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Avg Hold Time</div>
+                    <div
+                        style="font-family:var(--font-mono);font-weight:700;font-size:1.125rem;color:var(--text-primary);">
+                        3.2h</div>
+                </div>
+                <div style="padding:12px;background:var(--bg-tertiary);border-radius:var(--radius-sm);">
+                    <div style="font-size:0.6875rem;color:var(--text-muted);">Streak</div>
+                    <div style="font-family:var(--font-mono);font-weight:700;font-size:1.125rem;color:#FF6B35;">
+                        <i data-lucide="flame" style="width:14px;height:14px;color:#FF6B35;display:inline;"></i> 12 days
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:20px;">
+        <div class="section-header">
+            <div class="section-title">Achievements</div>
+            <span style="font-size:0.75rem;color:var(--text-muted);">6 / 8 unlocked</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;"
+            id="achievementsGrid"></div>
+    </div>
+
+    <!-- STRATEGY LIBRARY -->
+    <div class="glass-card animate-fade-in" style="margin-bottom:20px;">
+        <div class="section-header">
+            <div class="section-title">Strategy Library</div>
+            <a href="/strategy-builder" class="btn btn-sm btn-primary">+ Build New</a>
+        </div>
+        <div id="strategyLibrary" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Equity chart
+        const ctx = document.getElementById('profileEquityChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: MOCK.equityCurve.map(d => d.month),
+                    datasets: [{
+                        data: MOCK.equityCurve.map(d => d.value),
+                        borderColor: '#00D4FF',
+                        borderWidth: 2,
+                        fill: true,
+                        backgroundColor: (ctx2) => {
+                            const g = ctx2.chart.ctx.createLinearGradient(0, 0, 0, 280);
+                            g.addColorStop(0, 'rgba(0,212,255,0.15)');
+                            g.addColorStop(1, 'rgba(0,212,255,0)');
+                            return g;
+                        },
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 5,
+                        pointHoverBackgroundColor: '#00D4FF',
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#5A6380', font: { size: 10 } }, border: { display: false } },
+                        y: { grid: { color: 'rgba(255,255,255,0.03)' }, ticks: { color: '#5A6380', font: { size: 10, family: "'JetBrains Mono'" }, callback: v => '\u20B9' + (v / 1000) + 'K' }, border: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // Discipline ring
+        const disc = document.getElementById('profileDiscipline');
+        if (disc) disc.innerHTML = createDisciplineRing(87);
+
+        // Achievements
+        const ach = document.getElementById('achievementsGrid');
+        if (ach) {
+            ach.innerHTML = MOCK.achievements.map(a => `
+            <div class="achievement ${a.unlocked ? '' : 'locked'}">
+                <div class="achievement-icon">${a.icon}</div>
+                <div class="achievement-name">${a.name}</div>
+                <div class="achievement-desc">${a.desc}</div>
+            </div>
+        `).join('');
+        }
+
+        // Strategy library
+        const lib = document.getElementById('strategyLibrary');
+        if (lib) {
+            lib.innerHTML = MOCK.strategies.map(s => {
+                const pnlColor = s.pnl >= 0 ? 'var(--profit)' : 'var(--loss-mild)';
+                return `
+                <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--bg-tertiary);border-radius:var(--radius-md);">
+                    <div style="width:4px;height:40px;background:${s.color};border-radius:2px;"></div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;color:var(--text-primary);">${s.name}</div>
+                        <div style="font-size:0.6875rem;color:var(--text-muted);">${s.type} &middot; ${s.trades} trades &middot; Sharpe: ${s.sharpe}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-family:var(--font-mono);font-weight:700;color:${pnlColor};">${s.pnl >= 0 ? '+' : '-'}\u20B9${Math.abs(s.pnl / 1000).toFixed(1)}K</div>
+                        <div style="font-size:0.6875rem;color:var(--text-muted);">WR: ${s.winRate}%</div>
+                    </div>
+                    <span style="font-size:0.6875rem;padding:3px 8px;border-radius:12px;background:${s.status === 'active' ? 'var(--profit-dim)' : s.status === 'paused' ? 'var(--loss-mild-dim)' : 'var(--glass-bg)'};color:${s.status === 'active' ? 'var(--profit)' : s.status === 'paused' ? 'var(--loss-mild)' : 'var(--text-muted)'};">${s.status}</span>
+                </div>
+            `;
+            }).join('');
+        }
+
+        lucide.createIcons();
+    });
+</script>
+{% endblock %}

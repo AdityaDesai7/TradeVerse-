@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="TradeVerse — AI-Powered Social Trading Platform. Build strategies with AI, trade with confidence, connect with legends.">
+    <title>{% block title %}TradeVerse{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+    <!-- Particle Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="app-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">TV</div>
+                <span class="sidebar-logo-text">TradeVerse</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main</div>
+
+                <a href="/" class="nav-item {{ 'active' if page == 'dashboard' }}">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/strategy-builder" class="nav-item {{ 'active' if page == 'strategy-builder' }}">
+                    <i data-lucide="brain"></i>
+                    <span>Strategy Builder</span>
+                </a>
+
+                <a href="/trade" class="nav-item {{ 'active' if page == 'trade' }}">
+                    <i data-lucide="trending-up"></i>
+                    <span>Trade</span>
+                </a>
+
+                <div class="nav-label" style="margin-top: 8px;">Community</div>
+
+                <a href="/wizards" class="nav-item {{ 'active' if page == 'wizards' }}">
+                    <i data-lucide="trophy"></i>
+                    <span>Trading Wizards</span>
+                </a>
+
+                <a href="/profile" class="nav-item {{ 'active' if page == 'profile' }}">
+                    <i data-lucide="user"></i>
+                    <span>Profile</span>
+                </a>
+
+                <div style="flex:1;"></div>
+
+                <a href="/admin" class="nav-item {{ 'active' if page == 'admin' }}">
+                    <i data-lucide="shield"></i>
+                    <span>Admin Panel</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <div class="user-name">Aditya Desai</div>
+                        <div class="user-rank">
+                            <span class="rank-badge rank-gold" style="padding:1px 6px;font-size:0.6rem;"><i
+                                    data-lucide="star" style="width:10px;height:10px;"></i>
+                                Gold</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN AREA ===== -->
+        <div class="main-content">
+
+            <!-- ===== TOPBAR ===== -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="topbar-btn" id="menuToggle" style="display:none;">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div class="topbar-search" id="searchTrigger" onclick="openCommandBar()">
+                        <i data-lucide="search" style="width:16px;height:16px;color:var(--text-muted);"></i>
+                        <span>Search stocks, pages, commands...</span>
+                        <kbd>Ctrl+K</kbd>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="market-status">
+                        <div class="dot"></div>
+                        Market Open
+                    </div>
+                    <div class="streak-counter">
+                        <i data-lucide="flame" style="width:14px;height:14px;color:#FF6B35;"></i> 12 Day Streak
+                    </div>
+                    <button class="topbar-btn">
+                        <i data-lucide="bell"></i>
+                        <div class="badge"></div>
+                    </button>
+                    <button class="topbar-btn">
+                        <i data-lucide="settings"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ===== PAGE CONTENT ===== -->
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <!-- ===== COMMAND BAR OVERLAY ===== -->
+    <div class="command-bar-overlay" id="commandBarOverlay">
+        <div class="command-bar">
+            <div class="command-bar-input">
+                <i data-lucide="search" style="width:18px;height:18px;"></i>
+                <input type="text" id="commandBarInput" placeholder="Search stocks, navigate pages, run commands..."
+                    autocomplete="off">
+                <kbd
+                    style="font-size:0.7rem;color:var(--text-muted);background:var(--bg-tertiary);padding:3px 8px;border-radius:4px;">ESC</kbd>
+            </div>
+            <div class="command-bar-results" id="commandBarResults">
+                <div class="command-result-item" onclick="window.location='/'">
+                    <div class="icon"><i data-lucide="layout-dashboard" style="width:14px;height:14px;"></i></div>
+                    <span class="label">Dashboard</span>
+                    <span class="hint">Page</span>
+                </div>
+                <div class="command-result-item" onclick="window.location='/strategy-builder'">
+                    <div class="icon"><i data-lucide="brain" style="width:14px;height:14px;"></i></div>
+                    <span class="label">Strategy Builder</span>
+                    <span class="hint">Page</span>
+                </div>
+                <div class="command-result-item" onclick="window.location='/trade'">
+                    <div class="icon"><i data-lucide="trending-up" style="width:14px;height:14px;"></i></div>
+                    <span class="label">Trade</span>
+                    <span class="hint">Page</span>
+                </div>
+                <div class="command-result-item" onclick="window.location='/wizards'">
+                    <div class="icon"><i data-lucide="trophy" style="width:14px;height:14px;"></i></div>
+                    <span class="label">Trading Wizards</span>
+                    <span class="hint">Page</span>
+                </div>
+                <div class="command-result-item" onclick="window.location='/profile'">
+                    <div class="icon"><i data-lucide="user" style="width:14px;height:14px;"></i></div>
+                    <span class="label">Profile</span>
+                    <span class="hint">Page</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CONFETTI CONTAINER ===== -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="{{ url_for('static', filename='js/mockData.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/components.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/polish.js') }}"></script>
+    {% block scripts %}{% endblock %}
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
