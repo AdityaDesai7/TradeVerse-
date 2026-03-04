@@ -10,6 +10,10 @@ __pycache__/
 # Environment variables
 .env
 
+# Confidential / Implementation plans
+implementation_plan.md.resolved
+TradeVerse_Implementation_Plan.pdf
+
 # IDE files
 .vscode/
 .idea/
